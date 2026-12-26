@@ -1,0 +1,69 @@
+frontend/.env
+.env
+frontend/.env
+.env
+
+# Node.js / npm
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+build/
+dist/
+out/
+frontend/build/
+
+# Environment files (actual ones)
+.env
+.env.local
+.env.development.local
+.env.production.local
+*.env
+!*.example  # This allows .env.example files to be included
+
+# Logs
+logs
+*.log
+
+# Optional: OS-specific files
+.DS_Store
+Thumbs.db
+
+
+# Database files
+*.db
+
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.backup
+terraform/terraform.tfvars
+terraform/.terraform/
+
+# Troubleshooting and fix documentation files
+*_FIX.md
+*_TROUBLESHOOTING.md
+*_DEBUGGING*.md
+
+# Test scripts
+test-*.sh
+
+# Docker related files
+*Dockerfile.*
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Large binary files
+*.exe
+*.bin
+*.out
+
+# Terraform provider binaries (large files that exceed GitHub limits)
+terraform/.terraform/providers/
+
+# Real credentials. Keep only the .example files in Git.
+.env.railway
+*.tfvars

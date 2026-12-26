@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build: ./mentalhealthwebapp
+    environment:
+      DB_CONNECTION_STRING: host=db user=mental_user password=mental_pass dbname=mental_db sslmode=disable
+      # All optional. Set them in a .env file next to this one.
+      JWT_SECRET: ${JWT_SECRET:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Reachable only by the API, so this password is for local use.
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: mental_db
+      POSTGRES_USER: mental_user
+      POSTGRES_PASSWORD: mental_pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mental_user -d mental_db"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:
