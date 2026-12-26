@@ -4,6 +4,10 @@ A wellbeing app for tracking your mood, keeping a private journal and talking to
 
 React frontend, Go API, PostgreSQL, all running in Docker.
 
+![Mood tracker with sample entries](screenshots/moods.png)
+
+![Journal with sample entries](screenshots/journal.png)
+
 ## Run it
 
 You need [Docker](https://docs.docker.com/get-docker/).
