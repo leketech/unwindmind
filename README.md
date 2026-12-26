@@ -10,9 +10,11 @@ React frontend, Go API, PostgreSQL, all running in Docker.
 
 ## Run it
 
-You need [Docker](https://docs.docker.com/get-docker/).
+You need [Git](https://git-scm.com/downloads) and [Docker Desktop](https://docs.docker.com/get-docker/). Start Docker Desktop first.
 
 ```bash
+git clone https://github.com/leketech/unwindmind.git
+cd unwindmind
 docker compose up -d --build --wait
 ```
 
@@ -57,7 +59,6 @@ Only the web server is reachable from your computer. The API and the database st
 |---|---|
 | `frontend/` | React app and nginx configuration |
 | `mentalhealthwebapp/` | Go API ([Fiber](https://gofiber.io)) |
-| `terraform/` | AWS infrastructure from an earlier deployment. Nothing is deployed from it now. |
 
 ## Security
 
@@ -71,7 +72,7 @@ Only the web server is reachable from your computer. The API and the database st
 ## Tests
 
 ```bash
-scripts/smoke-test.sh                       # uses the running app from start to finish
+scripts/smoke-test.sh                       # uses the running app from start to finish (Git Bash on Windows)
 (cd mentalhealthwebapp && go test ./...)    # API unit tests
 ```
 
@@ -81,15 +82,17 @@ GitHub runs both on every pull request.
 
 ```bash
 # Database
-docker run -d --name unwindmind-db -p 127.0.0.1:5432:5432 \
-  -e POSTGRES_USER=mental_user -e POSTGRES_PASSWORD=mental_pass -e POSTGRES_DB=mental_db \
-  postgres:15-alpine
+docker run -d --name unwindmind-db -p 127.0.0.1:5432:5432 -e POSTGRES_USER=mental_user -e POSTGRES_PASSWORD=mental_pass -e POSTGRES_DB=mental_db postgres:15-alpine
 
-# API, on port 8080
-cd mentalhealthwebapp && cp .env.example .env && go run .
+# API, on port 8080 (needs Go)
+cd mentalhealthwebapp
+cp .env.example .env
+go run .
 
-# Frontend with live reload, on port 3000 (in another terminal, after "docker compose down")
-cd frontend && npm install --legacy-peer-deps && npm start
+# Frontend with live reload, on port 3000 (needs Node.js; in another terminal, after "docker compose down")
+cd frontend
+npm install --legacy-peer-deps
+npm start
 ```
 
 ## License
